@@ -1,0 +1,1344 @@
+<!DOCTYPE html>
+<!-- saved from url=(0265)file:///C:/Users/NEO50A/Downloads/%E0%B9%83%E0%B8%9A%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%84%E0%B8%93%E0%B8%B4%E0%B8%95%E0%B8%A8%E0%B8%B2%E0%B8%AA%E0%B8%95%E0%B8%A3%E0%B9%8C_%E0%B8%95%E0%B8%A3%E0%B8%B5%E0%B9%82%E0%B8%81%E0%B8%93%E0%B8%A1%E0%B8%B4%E0%B8%95%E0%B8%B4.html -->
+<html lang="th"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>เครื่องมือสร้างใบงานคณิตศาสตร์ เรื่อง อัตราส่วนตรีโกณมิติ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+<link href="./ใบงานคณิตศาสตร์_ตรีโกณมิติ_files/css2" rel="stylesheet">
+<script src="./ใบงานคณิตศาสตร์_ตรีโกณมิติ_files/html2canvas.min.js.download"></script>
+<style>
+:root {
+  --primary: #ec4899;
+  --dark: #be185d;
+  --secondary: #f472b6;
+  --accent: #f59e0b;
+  --green: #059669;
+  --green-bg: #ecfdf5;
+  --paper1: #fdf2f8;
+  --paper2: #fff1f2;
+  --border: #fbcfe8;
+  --card: #fce7f3;
+  --ink: #331d2c;
+  --muted: #835c74;
+  --bg-grad: radial-gradient(circle at top left, #fce7f3 0%, #fff5f7 48%, #f3e8ff 100%);
+}
+[data-theme="2"] {
+  --primary: #a855f7;
+  --dark: #6b21a8;
+  --secondary: #d8b4fe;
+  --accent: #ec4899;
+  --paper1: #faf5ff;
+  --paper2: #fdf2f8;
+  --border: #e9d5ff;
+  --card: #f3e8ff;
+}
+[data-theme="3"] {
+  --primary: #f43f5e;
+  --dark: #9f1239;
+  --secondary: #fda4af;
+  --accent: #fb7185;
+  --paper1: #fff1f2;
+  --paper2: #fff5f5;
+  --border: #fecdd3;
+  --card: #ffe4e6;
+}
+[data-theme="4"] {
+  --primary: #14b8a6;
+  --dark: #115e59;
+  --secondary: #5eead4;
+  --accent: #f472b6;
+  --paper1: #f0fdfa;
+  --paper2: #ecfdf5;
+  --border: #99f6e4;
+  --card: #ccfbf1;
+}
+[data-theme="5"] {
+  --primary: #f97316;
+  --dark: #9a3412;
+  --secondary: #fdba74;
+  --accent: #fb923c;
+  --paper1: #fff7ed;
+  --paper2: #fffbeb;
+  --border: #fed7aa;
+  --card: #ffedd5;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 24px;
+  background: var(--bg-grad);
+  min-height: 100vh;
+  font-family: 'Kanit', sans-serif;
+  color: var(--ink);
+}
+
+.app {
+  max-width: 1460px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 360px minmax(0, 1fr);
+  gap: 26px;
+  align-items: start;
+}
+
+/* Control Panel */
+.panel {
+  position: sticky;
+  top: 20px;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(16px);
+  border: 1.5px solid rgba(255, 255, 255, 0.95);
+  border-radius: 28px;
+  box-shadow: 0 20px 45px -15px rgba(236, 72, 153, 0.16);
+  padding: 26px;
+}
+
+.brand-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: linear-gradient(135deg, var(--paper1), var(--paper2));
+  color: var(--dark);
+  border: 1px solid var(--border);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 5px 12px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.panel h1 {
+  font-size: 22px;
+  font-weight: 700;
+  margin: 0;
+  color: var(--dark);
+  letter-spacing: -0.01em;
+}
+
+.sub {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 4px 0 18px;
+}
+
+.divider {
+  height: 1px;
+  background: linear-gradient(90deg, var(--border), transparent);
+  margin: 16px 0;
+}
+
+.field { margin: 13px 0; }
+.field label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13.5px;
+  font-weight: 500;
+  margin-bottom: 6px;
+  color: var(--ink);
+}
+
+.field select,
+.field input[type="number"],
+.field input[type="text"] {
+  width: 100%;
+  padding: 10px 13px;
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  font: 400 14px 'Kanit', sans-serif;
+  background: #ffffff;
+  color: var(--ink);
+  transition: all 0.2s ease;
+}
+
+.field select:focus,
+.field input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3.5px color-mix(in srgb, var(--primary) 18%, transparent);
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 11px;
+}
+
+.hint {
+  font-size: 11.5px;
+  color: var(--muted);
+  line-height: 1.45;
+  margin-top: 5px;
+}
+
+/* Theme Selector */
+.theme-row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 7px;
+}
+.theme-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  border: 1.5px solid #f1f5f9;
+  border-radius: 14px;
+  padding: 8px 4px;
+  background: white;
+  cursor: pointer;
+  font: 400 11.5px 'Kanit', sans-serif;
+  color: var(--muted);
+  transition: all 0.18s ease;
+}
+.theme-btn .dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.12), inset 0 0 0 2px rgba(255,255,255,0.7);
+}
+.theme-btn.active {
+  border-color: var(--primary);
+  background: var(--paper1);
+  color: var(--dark);
+  font-weight: 600;
+  transform: translateY(-1px);
+}
+
+/* Action Buttons */
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 18px;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 0;
+  border-radius: 14px;
+  padding: 11px 14px;
+  color: white;
+  font: 500 14px 'Kanit', sans-serif;
+  cursor: pointer;
+  box-shadow: 0 8px 18px -6px color-mix(in srgb, var(--primary) 45%, transparent);
+  transition: transform 0.18s ease, filter 0.18s ease;
+}
+.btn:hover { filter: brightness(1.06); transform: translateY(-1.5px); }
+.btn:active { transform: translateY(0); }
+.btn-full { grid-column: 1 / -1; }
+.generate { background: linear-gradient(135deg, var(--primary), var(--dark)); }
+.answers { background: linear-gradient(135deg, #10b981, #059669); box-shadow: 0 8px 18px -6px rgba(16,185,129,0.4); }
+.print { background: linear-gradient(135deg, #fb7185, #e11d48); box-shadow: 0 8px 18px -6px rgba(225,29,72,0.35); }
+.jpg { background: linear-gradient(135deg, #c084fc, #9333ea); box-shadow: 0 8px 18px -6px rgba(147,51,234,0.35); }
+
+.note {
+  background: var(--paper1);
+  border: 1.5px dashed var(--border);
+  border-radius: 16px;
+  margin-top: 16px;
+  padding: 12px 14px;
+  font-size: 11.5px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+.note strong { color: var(--dark); }
+
+/* Preview Area */
+.preview {
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(12px);
+  border: 1.5px solid rgba(255, 255, 255, 0.95);
+  border-radius: 28px;
+  box-shadow: 0 20px 45px -15px rgba(236, 72, 153, 0.1);
+  padding: 22px 26px 32px;
+}
+
+.preview-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1.5px dashed var(--border);
+}
+.preview-head h2 {
+  font-size: 17.5px;
+  font-weight: 600;
+  margin: 0;
+  color: var(--dark);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.preview-pill {
+  background: #ffffff;
+  border: 1.5px solid var(--border);
+  padding: 5px 14px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  color: var(--dark);
+  font-weight: 500;
+}
+
+/* A4 Sheet Styling */
+.sheet {
+  position: relative;
+  background: #ffffff;
+  width: 100%;
+  max-width: 860px;
+  margin: 0 auto 28px;
+  padding: 34px 38px 28px;
+  min-height: 1120px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  box-shadow: 0 14px 36px -10px rgba(236, 72, 153, 0.14);
+  display: flex;
+  flex-direction: column;
+}
+.sheet:not(:first-child) {
+  break-before: page;
+  page-break-before: always;
+}
+
+/* Decorative Top Banner */
+.sheet-banner {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(130deg, var(--paper1) 0%, #ffffff 50%, var(--paper2) 100%);
+  border: 2px solid var(--border);
+  border-radius: 22px;
+  padding: 18px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+.sheet-banner::before {
+  content: "✿";
+  position: absolute;
+  right: 145px;
+  top: -12px;
+  font-size: 64px;
+  color: var(--primary);
+  opacity: 0.08;
+  pointer-events: none;
+}
+.sheet-banner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(var(--primary) 1.2px, transparent 1.2px);
+  background-size: 16px 16px;
+  opacity: 0.09;
+  pointer-events: none;
+}
+.banner-left { position: relative; z-index: 1; }
+.subject-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: linear-gradient(135deg, var(--primary), var(--dark));
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 500;
+  padding: 4px 13px;
+  border-radius: 999px;
+  letter-spacing: 0.02em;
+  margin-bottom: 6px;
+}
+.sheet-banner h1 {
+  font-size: 25px;
+  font-weight: 700;
+  color: var(--dark);
+  margin: 0;
+  line-height: 1.25;
+}
+.sheet-subtitle {
+  font-size: 13.5px;
+  color: var(--muted);
+  margin: 3px 0 0;
+}
+
+.banner-right {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.set-badge {
+  background: #ffffff;
+  border: 1.5px solid var(--primary);
+  color: var(--dark);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 5px 14px;
+  border-radius: 999px;
+  box-shadow: 0 3px 8px color-mix(in srgb, var(--primary) 15%, transparent);
+}
+.level-badge {
+  font-size: 11.5px;
+  color: var(--dark);
+  background: var(--paper1);
+  border: 1px solid var(--border);
+  padding: 2px 11px;
+  border-radius: 999px;
+}
+
+/* Student Info Box */
+.student-bar {
+  display: grid;
+  grid-template-columns: 2.1fr 1.1fr 0.9fr;
+  gap: 10px;
+  margin: 14px 0 12px;
+}
+.info-box {
+  background: #ffffff;
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  padding: 8px 13px;
+  font-size: 13.5px;
+  color: var(--ink);
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+.info-box strong {
+  color: var(--dark);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.dotted-line {
+  flex: 1;
+  border-bottom: 1.5px dotted var(--secondary);
+  height: 16px;
+}
+.score-box {
+  background: linear-gradient(135deg, var(--paper1), var(--paper2));
+  border: 1.5px solid var(--primary);
+  justify-content: center;
+  font-weight: 600;
+  color: var(--dark);
+}
+
+/* Instruction Callout */
+.instruction {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--paper1);
+  border: 1.5px solid var(--border);
+  border-left: 5px solid var(--primary);
+  padding: 9px 15px;
+  border-radius: 14px;
+  font-size: 13.5px;
+  color: var(--ink);
+  margin-bottom: 16px;
+}
+.instruction-icon {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  color: var(--primary);
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 13px;
+  flex-shrink: 0;
+}
+
+/* Questions Grid */
+.questions {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px 16px;
+  flex: 1;
+  align-content: start;
+}
+
+.q {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: #ffffff;
+  border: 1.5px solid var(--border);
+  border-radius: 18px;
+  padding: 11px 15px;
+  min-height: 84px;
+  break-inside: avoid;
+}
+.q-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.num {
+  width: 29px;
+  height: 29px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary), var(--dark));
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  font-size: 13.5px;
+  font-weight: 600;
+  flex-shrink: 0;
+  box-shadow: 0 3px 8px -2px color-mix(in srgb, var(--primary) 50%, transparent);
+}
+.expr {
+  font-family: 'Sarabun', 'Kanit', sans-serif;
+  font-size: 17.5px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.45;
+  letter-spacing: 0.01em;
+}
+.expr sup, .blank sup, .work-line sup, .formula-hint sup {
+  font-size: 0.72em;
+  line-height: 0;
+}
+
+/* Fraction Styling */
+.frac {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  vertical-align: middle;
+  margin: 0 3px;
+  font-size: 0.86em;
+  line-height: 1.1;
+}
+.frac .num-part {
+  border-bottom: 1.5px solid currentColor;
+  padding: 0 4px 1px;
+}
+.frac .den-part {
+  padding: 1px 4px 0;
+}
+
+/* Answer / Workspace Area */
+.q-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 1px dashed var(--border);
+}
+.ans-label {
+  font-size: 12.5px;
+  color: var(--muted);
+  font-weight: 500;
+}
+.blank {
+  min-width: 155px;
+  height: 28px;
+  border-bottom: 1.5px dotted var(--secondary);
+  text-align: center;
+  font-family: 'Sarabun', 'Kanit', sans-serif;
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--green);
+  padding: 0 10px;
+}
+
+/* Show-Work Mode */
+.questions.work-mode .q {
+  min-height: 132px;
+}
+.work-lines {
+  display: none;
+  margin-top: 8px;
+}
+.questions.work-mode .work-lines {
+  display: block;
+}
+.work-line {
+  min-height: 24px;
+  border-bottom: 1px dashed var(--border);
+  font-family: 'Sarabun', 'Kanit', sans-serif;
+  font-size: 13px;
+  color: #047857;
+  padding: 2px 4px;
+  display: flex;
+  align-items: center;
+  line-height: 1.35;
+}
+
+/* Revealed Answer State */
+.show-answers .blank {
+  border-bottom: 0;
+  background: var(--green-bg);
+  border: 1px solid #a7f3d0;
+  border-radius: 10px;
+  height: auto;
+  min-height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 10px;
+}
+
+/* Footer */
+.sheet-footer {
+  margin-top: 20px;
+  padding-top: 10px;
+  border-top: 1.5px dashed var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.creator-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 500;
+  color: var(--dark);
+}
+.formula-hint {
+  background: var(--paper1);
+  border: 1px solid var(--border);
+  padding: 3px 12px;
+  border-radius: 999px;
+  color: var(--dark);
+  white-space: nowrap;
+}
+
+.saving {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(51, 29, 44, 0.55);
+  backdrop-filter: blur(4px);
+  z-index: 50;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-size: 17px;
+  font-weight: 500;
+}
+
+@media (max-width: 960px) {
+  body { padding: 14px; }
+  .app { grid-template-columns: 1fr; }
+  .panel { position: static; }
+  .sheet { padding: 24px 20px; min-height: 0; }
+}
+@media (max-width: 600px) {
+  .sheet-banner { flex-direction: column; align-items: flex-start; }
+  .banner-right { align-items: flex-start; flex-direction: row; }
+  .student-bar { grid-template-columns: 1fr; }
+  .questions { grid-template-columns: 1fr; }
+  .sheet-footer { flex-direction: column; align-items: flex-start; }
+}
+@media print {
+  body { padding: 0; background: #ffffff; }
+  .app { display: block; max-width: none; }
+  .panel, .preview-head { display: none !important; }
+  .preview { padding: 0; border: 0; box-shadow: none; background: #ffffff; border-radius: 0; }
+  .sheet {
+    border: 0;
+    box-shadow: none;
+    border-radius: 0;
+    max-width: none;
+    min-height: 278mm;
+    padding: 8mm 10mm;
+    margin: 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .sheet:last-child { break-after: auto; page-break-after: auto; }
+  .q { break-inside: avoid; }
+  @page { size: A4; margin: 6mm; }
+}
+</style>
+</head>
+<body data-theme="1">
+
+<div class="app">
+  <aside class="panel">
+    <div class="brand-badge">✿ Sweet Math Worksheet</div>
+    <h1>ใบงานอัตราส่วนตรีโกณมิติ</h1>
+    <p class="sub">ปรับแต่งหัวข้อโจทย์ ระดับความยาก และรูปแบบใบงาน</p>
+
+    <div class="field">
+      <label for="schoolName">ชื่อรายวิชา / หัวข้อย่อย</label>
+      <input id="schoolName" type="text" value="คณิตศาสตร์พื้นฐาน • อัตราส่วนตรีโกณมิติและมุมพิเศษ" placeholder="ระบุชื่อรายวิชาหรือระดับชั้น">
+    </div>
+
+    <div class="field">
+      <label for="mode">รูปแบบโจทย์ตรีโกณมิติ</label>
+      <select id="mode">
+        <option value="special_val">1. ค่าอัตราส่วนตรีโกณมิติของมุม 30°, 45°, 60°</option>
+        <option value="expr_eval">2. การคำนวณค่าของนิพจน์ตรีโกณมิติ</option>
+        <option value="right_tri">3. อัตราส่วนตรีโกณมิติจากรูปสามเหลี่ยมมุมฉาก</option>
+        <option value="cofunction">4. โคฟังก์ชันและเอกลักษณ์พื้นฐาน (sin²θ + cos²θ = 1)</option>
+        <option value="mixed" selected="">แบบผสมทุกรูปแบบ (แนะนำ)</option>
+      </select>
+    </div>
+
+    <div class="grid-2">
+      <div class="field">
+        <label for="count">จำนวนข้อ / แผ่น (สูงสุด 40)</label>
+        <input id="count" type="number" min="1" max="40" value="10">
+      </div>
+      <div class="field">
+        <label for="sheetCount">จำนวนชุด (แผ่น)</label>
+        <input id="sheetCount" type="number" min="1" max="40" value="1">
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="field">
+        <label for="angleUnit">หน่วยของมุม</label>
+        <select id="angleUnit">
+          <option value="deg" selected="">องศา (30°, 45°, 60°)</option>
+          <option value="rad">เรเดียน (π/6, π/4, π/3)</option>
+          <option value="both">ผสมองศาและเรเดียน</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="level">ระดับความยาก</label>
+        <select id="level">
+          <option value="easy">ง่าย</option>
+          <option value="medium" selected="">ปานกลาง</option>
+          <option value="hard">ยาก</option>
+        </select>
+      </div>
+    </div>
+    <div class="hint" id="levelHint">ปานกลาง: ผสม sin, cos, tan และโจทย์คำนวณค่า</div>
+
+    <div class="field">
+      <label for="layoutStyle">รูปแบบพื้นที่ตอบของนักเรียน</label>
+      <select id="layoutStyle">
+        <option value="compact" selected="">ช่องเติมคำตอบ (กะทัดรัด)</option>
+        <option value="work">มีบรรทัดแสดงวิธีทำ + ช่องตอบ</option>
+      </select>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="field">
+      <label>โทนสีพาสเทลหวานๆ</label>
+      <div class="theme-row">
+        <button type="button" data-t="1" class="theme-btn active"><span class="dot" style="background:#ec4899"></span>ชมพู</button>
+        <button type="button" data-t="2" class="theme-btn"><span class="dot" style="background:#a855f7"></span>ลาเวนเดอร์</button>
+        <button type="button" data-t="3" class="theme-btn"><span class="dot" style="background:#f43f5e"></span>โรส</button>
+        <button type="button" data-t="4" class="theme-btn"><span class="dot" style="background:#14b8a6"></span>มินต์</button>
+        <button type="button" data-t="5" class="theme-btn"><span class="dot" style="background:#f97316"></span>พีช</button>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="btn generate btn-full" id="new">⟳ สุ่มโจทย์ชุดใหม่</button>
+      <button type="button" class="btn answers btn-full" id="toggle">✓ แสดงเฉลย</button>
+      <button type="button" class="btn print" id="pdf">▣ พิมพ์ / PDF</button>
+      <button type="button" class="btn jpg" id="image">▧ บันทึก JPG</button>
+    </div>
+
+    <div class="note">
+      <strong>สรุปสูตรสำคัญที่ใช้ในใบงาน:</strong><br>
+      • sin θ = ข้าม / ฉาก, cos θ = ชิด / ฉาก, tan θ = ข้าม / ชิด<br>
+      • เอกลักษณ์: sin<sup>2</sup>θ + cos<sup>2</sup>θ = 1<br>
+      • โคฟังก์ชัน: sin(90° − θ) = cos θ
+    </div>
+  </aside>
+
+  <main class="preview">
+    <div class="preview-head">
+      <h2>🌸 ตัวอย่างใบงานขนาด A4</h2>
+      <span class="preview-pill" id="total">1 แผ่น • 10 ข้อต่อแผ่น</span>
+    </div>
+    <div id="sheets">
+    <section class="sheet ">
+      <header class="sheet-banner">
+        <div class="banner-left">
+          <span class="subject-tag">✿ ใบงานคณิตศาสตร์</span>
+          <h1>เรื่อง อัตราส่วนตรีโกณมิติ</h1>
+          <p class="sheet-subtitle">คณิตศาสตร์พื้นฐาน • อัตราส่วนตรีโกณมิติและมุมพิเศษ</p>
+        </div>
+        <div class="banner-right">
+          <div class="set-badge">ชุดที่ 1 / 1</div>
+          <span class="level-badge">ระดับปานกลาง</span>
+        </div>
+      </header>
+
+      <div class="student-bar">
+        <div class="info-box"><strong>ชื่อ–สกุล</strong><span class="dotted-line"></span></div>
+        <div class="info-box"><strong>ชั้น</strong><span class="dotted-line"></span><strong>เลขที่</strong><span class="dotted-line"></span></div>
+        <div class="info-box score-box">คะแนน ............ / 10</div>
+      </div>
+
+      <div class="instruction">
+        <span class="instruction-icon">✎</span>
+        <span><strong>คำชี้แจง:</strong> จงหาคำตอบของโจทย์อัตราส่วนตรีโกณมิติในแต่ละข้อต่อไปนี้ให้ถูกต้อง</span>
+      </div>
+
+      <div class="questions ">
+        
+          <div class="q">
+            <div class="q-top">
+              <span class="num">1</span>
+              <span class="expr">จงหาค่าของ sin<sup>2</sup>33° + cos<sup>2</sup>33°</span>
+            </div>
+            <div class="work-lines">
+              <div class="work-line"></div>
+            </div>
+            <div class="q-bottom">
+              <span class="ans-label">ตอบ</span>
+              <span class="blank"></span>
+            </div>
+          </div>
+        
+          <div class="q">
+            <div class="q-top">
+              <span class="num">2</span>
+              <span class="expr">จงหาค่าของ cos 0°</span>
+            </div>
+            <div class="work-lines">
+              <div class="work-line"></div>
+            </div>
+            <div class="q-bottom">
+              <span class="ans-label">ตอบ</span>
+              <span class="blank"></span>
+            </div>
+          </div>
+        
+          <div class="q">
+            <div class="q-top">
+              <span class="num">3</span>
+              <span class="expr">จงหาค่าของ sin<sup>2</sup>31° + cos<sup>2</sup>31°</span>
+            </div>
+            <div class="work-lines">
+              <div class="work-line"></div>
+            </div>
+            <div class="q-bottom">
+              <span class="ans-label">ตอบ</span>
+              <span class="blank"></span>
+            </div>
+          </div>
+        
+          <div class="q">
+            <div class="q-top">
+              <span class="num">4</span>
+              <span class="expr">2 cos 60° + 3 tan 45°</span>
+            </div>
+            <div class="work-lines">
+              <div class="work-line"></div>
+            </div>
+            <div class="q-bottom">
+              <span class="ans-label">ตอบ</span>
+              <span class="blank"></span>
+            </div>
+          </div>
+        
+          <div class="q">
+            <div class="q-top">
+              <span class="num">5</span>
+              <span class="expr">4 cos<sup>2</sup>30° − sec<sup>2</sup>45°</span>
+            </div>
+            <div class="work-lines">
+              <div class="work-line"></div>
+            </div>
+            <div class="q-bottom">
+              <span class="ans-label">ตอบ</span>
+              <span class="blank"></span>
+            </div>
+          </div>
+        
+          <div class="q">
+            <div class="q-top">
+              <span class="num">6</span>
+              <span class="expr">กำหนด sin A = <span class="frac"><span class="num-part">9</span><span class="den-part">15</span></span> (A เป็นมุมแหลม) จงหา cos A</span>
+            </div>
+            <div class="work-lines">
+              <div class="work-line"></div>
+            </div>
+            <div class="q-bottom">
+              <span class="ans-label">ตอบ</span>
+              <span class="blank"></span>
+            </div>
+          </div>
+        
+          <div class="q">
+            <div class="q-top">
+              <span class="num">7</span>
+              <span class="expr">2 sin 30° + tan 45°</span>
+            </div>
+            <div class="work-lines">
+              <div class="work-line"></div>
+            </div>
+            <div class="q-bottom">
+              <span class="ans-label">ตอบ</span>
+              <span class="blank"></span>
+            </div>
+          </div>
+        
+          <div class="q">
+            <div class="q-top">
+              <span class="num">8</span>
+              <span class="expr">จงหาค่าของ sin 45°</span>
+            </div>
+            <div class="work-lines">
+              <div class="work-line"></div>
+            </div>
+            <div class="q-bottom">
+              <span class="ans-label">ตอบ</span>
+              <span class="blank"></span>
+            </div>
+          </div>
+        
+          <div class="q">
+            <div class="q-top">
+              <span class="num">9</span>
+              <span class="expr">จงหาค่าของ cosec 45°</span>
+            </div>
+            <div class="work-lines">
+              <div class="work-line"></div>
+            </div>
+            <div class="q-bottom">
+              <span class="ans-label">ตอบ</span>
+              <span class="blank"></span>
+            </div>
+          </div>
+        
+          <div class="q">
+            <div class="q-top">
+              <span class="num">10</span>
+              <span class="expr">กำหนด sin A = <span class="frac"><span class="num-part">6</span><span class="den-part">10</span></span> (A เป็นมุมแหลม) จงหา cos A</span>
+            </div>
+            <div class="work-lines">
+              <div class="work-line"></div>
+            </div>
+            <div class="q-bottom">
+              <span class="ans-label">ตอบ</span>
+              <span class="blank"></span>
+            </div>
+          </div>
+        
+      </div>
+
+      <footer class="sheet-footer">
+        <span class="creator-badge">✿ ผู้จัดทำ: นางสาวรัชลดา เจริญเวช</span>
+        <span class="formula-hint">sin<sup>2</sup>θ + cos<sup>2</sup>θ = 1 • โรงเรียนพนมศึกษา</span>
+      </footer>
+    </section>
+  </div>
+  </main>
+</div>
+
+<div class="saving" id="saving">กำลังสร้างไฟล์ภาพความละเอียดสูง กรุณารอสักครู่…</div>
+
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+let worksheets = [], answersVisible = false;
+
+const rand = (a, b) => Math.floor(Math.random() * (b - a + 1)) + a;
+const pick = arr => arr[rand(0, arr.length - 1)];
+
+const frac = (n, d) => `<span class="frac"><span class="num-part">${n}</span><span class="den-part">${d}</span></span>`;
+
+const SPECIAL_ANGLES = [
+  {
+    deg: "30°", rad: frac("π", "6"),
+    vals: {
+      sin: { text: frac("1", "2"), num: 0.5 },
+      cos: { text: frac("√3", "2"), num: Math.sqrt(3)/2 },
+      tan: { text: frac("1", "√3") + " หรือ " + frac("√3", "3"), num: 1/Math.sqrt(3) },
+      cosec: { text: "2", num: 2 },
+      sec: { text: frac("2", "√3") + " หรือ " + frac("2√3", "3"), num: 2/Math.sqrt(3) },
+      cot: { text: "√3", num: Math.sqrt(3) }
+    }
+  },
+  {
+    deg: "45°", rad: frac("π", "4"),
+    vals: {
+      sin: { text: frac("√2", "2"), num: Math.SQRT2/2 },
+      cos: { text: frac("√2", "2"), num: Math.SQRT2/2 },
+      tan: { text: "1", num: 1 },
+      cosec: { text: "√2", num: Math.SQRT2 },
+      sec: { text: "√2", num: Math.SQRT2 },
+      cot: { text: "1", num: 1 }
+    }
+  },
+  {
+    deg: "60°", rad: frac("π", "3"),
+    vals: {
+      sin: { text: frac("√3", "2"), num: Math.sqrt(3)/2 },
+      cos: { text: frac("1", "2"), num: 0.5 },
+      tan: { text: "√3", num: Math.sqrt(3) },
+      cosec: { text: frac("2", "√3") + " หรือ " + frac("2√3", "3"), num: 2/Math.sqrt(3) },
+      sec: { text: "2", num: 2 },
+      cot: { text: frac("1", "√3") + " หรือ " + frac("√3", "3"), num: 1/Math.sqrt(3) }
+    }
+  }
+];
+
+const EXTRA_ANGLES = [
+  {
+    deg: "0°", rad: "0",
+    vals: {
+      sin: { text: "0" }, cos: { text: "1" }, tan: { text: "0" }
+    }
+  },
+  {
+    deg: "90°", rad: frac("π", "2"),
+    vals: {
+      sin: { text: "1" }, cos: { text: "0" }, cot: { text: "0" }
+    }
+  }
+];
+
+const TRIPLES = [
+  [3, 4, 5], [5, 12, 13], [8, 15, 17], [7, 24, 25], [6, 8, 10], [9, 12, 15]
+];
+
+function getAngleLabel(angObj, unit) {
+  if (unit === "deg") return angObj.deg;
+  if (unit === "rad") return angObj.rad;
+  return rand(0, 1) === 0 ? angObj.deg : angObj.rad;
+}
+
+function makeQuestion(kind, level, unit) {
+  // 1. ค่าอัตราส่วนตรีโกณมิติของมุมพิเศษ
+  if (kind === "special_val") {
+    const pool = level === "easy" ? SPECIAL_ANGLES : [...SPECIAL_ANGLES, ...EXTRA_ANGLES];
+    const ang = pick(pool);
+    const availableFuncs = Object.keys(ang.vals).filter(f =>
+      level === "easy" ? ["sin", "cos", "tan"].includes(f) : true
+    );
+    const fn = pick(availableFuncs);
+    const aLabel = getAngleLabel(ang, unit);
+    const expr = `จงหาค่าของ ${fn} ${aLabel}`;
+    const ans = ang.vals[fn].text;
+    const explanation = `จากตารางมุมพิเศษ ค่าของ ${fn} ${aLabel} เท่ากับ ${ans}`;
+    return { expr, ans, explanation };
+  }
+
+  // 2. การคำนวณค่าของนิพจน์ตรีโกณมิติ
+  if (kind === "expr_eval") {
+    const a30 = SPECIAL_ANGLES[0], a45 = SPECIAL_ANGLES[1], a60 = SPECIAL_ANGLES[2];
+    const d30 = getAngleLabel(a30, unit);
+    const d45 = getAngleLabel(a45, unit);
+    const d60 = getAngleLabel(a60, unit);
+
+    const easyBank = [
+      {
+        expr: `sin ${d30} + cos ${d60}`,
+        ans: "1",
+        explanation: `${frac("1","2")} + ${frac("1","2")} = 1`
+      },
+      {
+        expr: `2 sin ${d30} + tan ${d45}`,
+        ans: "2",
+        explanation: `2(${frac("1","2")}) + 1 = 1 + 1 = 2`
+      },
+      {
+        expr: `sin<sup>2</sup>${d45} + cos<sup>2</sup>${d45}`,
+        ans: "1",
+        explanation: `(${frac("√2","2")})<sup>2</sup> + (${frac("√2","2")})<sup>2</sup> = ${frac("1","2")} + ${frac("1","2")} = 1`
+      },
+      {
+        expr: `4 sin ${d30} cos ${d60}`,
+        ans: "1",
+        explanation: `4 × ${frac("1","2")} × ${frac("1","2")} = 1`
+      },
+      {
+        expr: `tan ${d60} · cot ${d60}`,
+        ans: "1",
+        explanation: `√3 × ${frac("1","√3")} = 1`
+      },
+      {
+        expr: `2 cos ${d60} + 3 tan ${d45}`,
+        ans: "4",
+        explanation: `2(${frac("1","2")}) + 3(1) = 1 + 3 = 4`
+      }
+    ];
+
+    const medHardBank = [
+      {
+        expr: `sin ${d60} cos ${d30} + cos ${d60} sin ${d30}`,
+        ans: "1",
+        explanation: `(${frac("√3","2")})(${frac("√3","2")}) + (${frac("1","2")})(${frac("1","2")}) = ${frac("3","4")} + ${frac("1","4")} = 1`
+      },
+      {
+        expr: `tan<sup>2</sup>${d60} − 2 tan ${d45}`,
+        ans: "1",
+        explanation: `(√3)<sup>2</sup> − 2(1) = 3 − 2 = 1`
+      },
+      {
+        expr: `sec<sup>2</sup>${d45} + cosec<sup>2</sup>${d30}`,
+        ans: "6",
+        explanation: `(√2)<sup>2</sup> + (2)<sup>2</sup> = 2 + 4 = 6`
+      },
+      {
+        expr: `sin<sup>2</sup>${d60} − cos<sup>2</sup>${d60}`,
+        ans: frac("1", "2"),
+        explanation: `${frac("3","4")} − ${frac("1","4")} = ${frac("2","4")} = ${frac("1","2")}`
+      },
+      {
+        expr: `2 sin<sup>2</sup>${d30} + 3 cos<sup>2</sup>${d30}`,
+        ans: frac("11", "4"),
+        explanation: `2(${frac("1","4")}) + 3(${frac("3","4")}) = ${frac("2","4")} + ${frac("9","4")} = ${frac("11","4")}`
+      },
+      {
+        expr: `tan ${d30} tan ${d60} + sec ${d60}`,
+        ans: "3",
+        explanation: `(${frac("1","√3")})(√3) + 2 = 1 + 2 = 3`
+      },
+      {
+        expr: `4 cos<sup>2</sup>${d30} − sec<sup>2</sup>${d45}`,
+        ans: "1",
+        explanation: `4(${frac("3","4")}) − (√2)<sup>2</sup> = 3 − 2 = 1`
+      },
+      {
+        expr: `cosec ${d30} · cos ${d60} + cot ${d45}`,
+        ans: "2",
+        explanation: `2(${frac("1","2")}) + 1 = 1 + 1 = 2`
+      }
+    ];
+
+    const bank = level === "easy" ? easyBank : [...easyBank, ...medHardBank];
+    return pick(bank);
+  }
+
+  // 3. อัตราส่วนตรีโกณมิติจากรูปสามเหลี่ยมมุมฉาก
+  if (kind === "right_tri") {
+    const [opp, adj, hyp] = pick(TRIPLES);
+    const givenFn = pick(["sin", "cos", "tan"]);
+    const targetFn = pick(["sin", "cos", "tan"].filter(f => f !== givenFn));
+
+    let givenStr = "";
+    if (givenFn === "sin") givenStr = `sin A = ${frac(opp, hyp)}`;
+    if (givenFn === "cos") givenStr = `cos A = ${frac(adj, hyp)}`;
+    if (givenFn === "tan") givenStr = `tan A = ${frac(opp, adj)}`;
+
+    let ans = "";
+    if (targetFn === "sin") ans = frac(opp, hyp);
+    if (targetFn === "cos") ans = frac(adj, hyp);
+    if (targetFn === "tan") ans = frac(opp, adj);
+
+    const expr = `กำหนด ${givenStr} (A เป็นมุมแหลม) จงหา ${targetFn} A`;
+    const explanation = `ด้านตรงข้ามมุม A = ${opp}, ด้านประชิดมุม A = ${adj}, ด้านตรงข้ามมุมฉาก = ${hyp}`;
+    return { expr, ans, explanation };
+  }
+
+  // 4. โคฟังก์ชันและเอกลักษณ์พื้นฐาน
+  if (kind === "cofunction") {
+    const theta = rand(10, 80);
+    const comp = 90 - theta;
+    const type = rand(1, 4);
+
+    if (type === 1) {
+      return {
+        expr: `sin ${theta}° มีค่าเท่ากับ cos ของมุมใด`,
+        ans: `cos ${comp}°`,
+        explanation: `ใช้สมบัติโคฟังก์ชัน: sin θ = cos(90° − θ) = cos(90° − ${theta}°) = cos ${comp}°`
+      };
+    }
+    if (type === 2) {
+      return {
+        expr: `จงหาค่าของ sin<sup>2</sup>${theta}° + cos<sup>2</sup>${theta}°`,
+        ans: "1",
+        explanation: `จากเอกลักษณ์ตรีโกณมิติ sin²θ + cos²θ = 1 เสมอ`
+      };
+    }
+    if (type === 3) {
+      return {
+        expr: `จงหาค่าของ sin ${theta}° − cos ${comp}°`,
+        ans: "0",
+        explanation: `เนื่องจาก sin ${theta}° = cos ${comp}° ดังนั้นลบกันได้ 0`
+      };
+    }
+    return {
+      expr: `tan ${theta}° · tan ${comp}° มีค่าเท่าใด`,
+      ans: "1",
+      explanation: `tan ${comp}° = cot ${theta}° ดังนั้น tan ${theta}° · cot ${theta}° = 1`
+    };
+  }
+
+  return makeQuestion("special_val", level, unit);
+}
+
+function generate() {
+  const count = Math.max(1, Math.min(40, Number($("count").value) || 10));
+  $("count").value = count;
+  const sheetCount = Math.max(1, Math.min(40, Number($("sheetCount").value) || 1));
+  $("sheetCount").value = sheetCount;
+
+  const unit = $("angleUnit").value;
+  const level = $("level").value;
+  const mode = $("mode").value;
+
+  const allKinds = ["special_val", "expr_eval", "right_tri", "cofunction"];
+  const kinds = mode === "mixed" ? allKinds : [mode];
+
+  const globallySeen = new Set();
+  worksheets = [];
+
+  for (let page = 0; page < sheetCount; page++) {
+    const items = [], seen = new Set();
+    let tries = 0;
+    while (items.length < count && tries < count * sheetCount * 160) {
+      tries++;
+      const kind = mode === "mixed" ? kinds[items.length % kinds.length] : kinds[0];
+      const q = makeQuestion(kind, level, unit);
+      const key = q.expr.replace(/<[^>]*>/g, "");
+      if (!seen.has(key) && !globallySeen.has(key)) {
+        seen.add(key);
+        globallySeen.add(key);
+        items.push(q);
+      }
+    }
+    let fallback = 0;
+    while (items.length < count && fallback < count * 150) {
+      fallback++;
+      const q = makeQuestion(kinds[rand(0, kinds.length - 1)], level, unit);
+      const key = q.expr.replace(/<[^>]*>/g, "");
+      if (!seen.has(key)) {
+        seen.add(key);
+        items.push(q);
+      }
+    }
+    if (mode === "mixed") {
+      for (let i = items.length - 1; i > 0; i--) {
+        const j = rand(0, i);
+        [items[i], items[j]] = [items[j], items[i]];
+      }
+    }
+    worksheets.push(items);
+  }
+  render();
+}
+
+function render() {
+  const levelNames = { easy: "ระดับง่าย", medium: "ระดับปานกลาง", hard: "ระดับท้าทาย" };
+  const levelText = levelNames[$("level").value];
+  const isWorkMode = $("layoutStyle").value === "work";
+  const subtitle = $("schoolName").value.trim() || "คณิตศาสตร์พื้นฐาน • อัตราส่วนตรีโกณมิติและมุมพิเศษ";
+
+  $("total").textContent = `${worksheets.length} แผ่น • ${$("count").value || 10} ข้อต่อแผ่น`;
+
+  $("sheets").innerHTML = worksheets.map((items, page) => `
+    <section class="sheet ${answersVisible ? "show-answers" : ""}">
+      <header class="sheet-banner">
+        <div class="banner-left">
+          <span class="subject-tag">✿ ใบงานคณิตศาสตร์</span>
+          <h1>เรื่อง อัตราส่วนตรีโกณมิติ</h1>
+          <p class="sheet-subtitle">${escapeHtml(subtitle)}</p>
+        </div>
+        <div class="banner-right">
+          <div class="set-badge">ชุดที่ ${page + 1} / ${worksheets.length}</div>
+          <span class="level-badge">${levelText}</span>
+        </div>
+      </header>
+
+      <div class="student-bar">
+        <div class="info-box"><strong>ชื่อ–สกุล</strong><span class="dotted-line"></span></div>
+        <div class="info-box"><strong>ชั้น</strong><span class="dotted-line"></span><strong>เลขที่</strong><span class="dotted-line"></span></div>
+        <div class="info-box score-box">คะแนน ............ / ${items.length}</div>
+      </div>
+
+      <div class="instruction">
+        <span class="instruction-icon">✎</span>
+        <span><strong>คำชี้แจง:</strong> จงหาคำตอบของโจทย์อัตราส่วนตรีโกณมิติในแต่ละข้อต่อไปนี้ให้ถูกต้อง</span>
+      </div>
+
+      <div class="questions ${isWorkMode ? "work-mode" : ""}">
+        ${items.map((q, i) => `
+          <div class="q">
+            <div class="q-top">
+              <span class="num">${i + 1}</span>
+              <span class="expr">${q.expr}</span>
+            </div>
+            <div class="work-lines">
+              <div class="work-line">${answersVisible ? "แนวคิด: " + q.explanation : ""}</div>
+            </div>
+            <div class="q-bottom">
+              <span class="ans-label">${answersVisible ? "เฉลย =" : "ตอบ"}</span>
+              <span class="blank">${answersVisible ? q.ans : ""}</span>
+            </div>
+          </div>
+        `).join("")}
+      </div>
+
+      <footer class="sheet-footer">
+        <span class="creator-badge">✿ ผู้จัดทำ: นางสาวรัชลดา เจริญเวช</span>
+        <span class="formula-hint">sin<sup>2</sup>θ + cos<sup>2</sup>θ = 1 • โรงเรียนพนมศึกษา</span>
+      </footer>
+    </section>
+  `).join("");
+
+  $("toggle").textContent = answersVisible ? "✕ ซ่อนเฉลย" : "✓ แสดงเฉลย";
+}
+
+function escapeHtml(str) {
+  return str.replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+}
+
+$("new").addEventListener("click", generate);
+$("toggle").addEventListener("click", () => { answersVisible = !answersVisible; render(); });
+$("pdf").addEventListener("click", () => window.print());
+
+$("image").addEventListener("click", async () => {
+  const overlay = $("saving");
+  overlay.style.display = "flex";
+  try {
+    await document.fonts.ready;
+    const sheets = document.querySelectorAll(".sheet");
+    for (let i = 0; i < sheets.length; i++) {
+      const canvas = await html2canvas(sheets[i], { scale: 2, backgroundColor: "#ffffff", useCORS: true });
+      const a = document.createElement("a");
+      a.href = canvas.toDataURL("image/jpeg", 0.96);
+      a.download = `${answersVisible ? "เฉลย" : "ใบงาน"}-อัตราส่วนตรีโกณมิติ-ชุดที่-${i + 1}.jpg`;
+      a.click();
+      await new Promise(r => setTimeout(r, 250));
+    }
+  } catch (e) {
+    alert("ไม่สามารถสร้างไฟล์ JPG ได้ กรุณาลองใหม่");
+    console.error(e);
+  } finally {
+    overlay.style.display = "none";
+  }
+});
+
+["mode", "count", "sheetCount", "angleUnit", "level"].forEach(id => $(id).addEventListener("change", generate));
+["layoutStyle", "schoolName"].forEach(id => $(id).addEventListener("input", render));
+
+$("level").addEventListener("change", () => {
+  $("levelHint").textContent = {
+    easy: "ง่าย: เน้นมุมหลัก 30°, 45°, 60° และฟังก์ชัน sin, cos, tan พื้นฐาน",
+    medium: "ปานกลาง: ผสม sin, cos, tan และโจทย์คำนวณค่า",
+    hard: "ยาก: รวม cosec, sec, cot เอกลักษณ์ และนิพจน์ยกกำลังสอง"
+  }[$("level").value];
+});
+
+document.querySelectorAll("[data-t]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.body.dataset.theme = btn.dataset.t;
+    document.querySelectorAll("[data-t]").forEach(x => x.classList.toggle("active", x === btn));
+  });
+});
+
+generate();
+</script>
+
+</body></html>
